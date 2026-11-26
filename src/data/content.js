@@ -189,11 +189,11 @@ export const photographs = [
     note: "A MOMENT TO KEEP",
   },
   {
-    id: "moment-31-12",
-    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-31(12).jpg",
-    alt: "Ritika in a personal photograph.",
+    id: "moment-32-3",
+    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-32(3).jpg",
+    alt: "Ritika in a close portrait wearing a burgundy top.",
     caption: "Simply, her",
-    note: "FROM THE CAMERA ROLL",
+    note: "HER OWN EDITION",
   },
   {
     id: "moment-31-5",
