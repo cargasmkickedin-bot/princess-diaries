@@ -223,6 +223,27 @@ export const photographs = [
     caption: "A favorite from the roll",
     note: "KEPT CLOSE",
   },
+  {
+    id: "moment-31-29",
+    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-31(29).jpg",
+    alt: "Ritika standing with two companions in a turquoise outfit.",
+    caption: "Together in color",
+    note: "KEPT CLOSE",
+  },
+  {
+    id: "moment-32-12",
+    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-32(12).jpg",
+    alt: "Ritika standing with a friend in colorful traditional clothing.",
+    caption: "A portrait in good company",
+    note: "A MOMENT TO KEEP",
+  },
+  {
+    id: "moment-32-13",
+    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-32(13).jpg",
+    alt: "Ritika smiling in a car selfie with a companion.",
+    caption: "A little ride together",
+    note: "KEPT CLOSE",
+  },
 ];
 
 export const coverPortrait = {
