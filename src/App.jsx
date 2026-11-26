@@ -1,0 +1,578 @@
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  BriefcaseBusiness,
+  Flower2,
+  Headphones,
+  Heart,
+  MapPin,
+  Menu,
+  Pause,
+  Play,
+  Sparkles,
+  Volume2,
+  X,
+} from "lucide-react";
+import { aestheticArtDirection, birthdayLetter, chapters, coverPortrait, letters, photographs, songs, videos } from "./data/content.js";
+
+const interests = [
+  {
+    name: "In bloom",
+    kicker: "HER KIND OF ROMANCE",
+    detail: "Tulips, lilies & little things that make a room feel like spring.",
+    icon: Flower2,
+    tone: "flower",
+    stamp: "FLEURS",
+    art: [0, 1],
+  },
+  {
+    name: "Somewhere else",
+    kicker: "A PASSPORT FULL OF POSSIBILITIES",
+    detail: "Tokyo to Paris, Prague to the places still waiting to be found.",
+    icon: MapPin,
+    tone: "travel",
+    stamp: "POSTCARD",
+    art: [2, 3, 4],
+  },
+  {
+    name: "The finer things",
+    kicker: "DRESSED LIKE A DAYDREAM",
+    detail: "Old-world silhouettes, considered details, and a little pink.",
+    icon: Sparkles,
+    tone: "fashion",
+    stamp: "ATELIER",
+    art: [6],
+  },
+  {
+    name: "Match point",
+    kicker: "POISE UNDER PRESSURE",
+    detail: "A love for the game, the rhythm, and the moment before the serve.",
+    icon: Heart,
+    tone: "tennis",
+    stamp: "COURT 01",
+    art: [5],
+  },
+  {
+    name: "The big picture",
+    kicker: "A MIND FOR WHAT'S NEXT",
+    detail: "Curiosity, ambition, and a sharp eye for the numbers.",
+    icon: BriefcaseBusiness,
+    tone: "finance",
+    stamp: "EST. FUTURE",
+  },
+];
+
+function useActiveChapter() {
+  const [active, setActive] = useState("cover");
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(visible.target.id);
+      },
+      { rootMargin: "-30% 0px -50% 0px", threshold: [0, 0.15, 0.35, 0.6] },
+    );
+    chapters.forEach(({ id }) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+    return () => observer.disconnect();
+  }, []);
+  return active;
+}
+
+function Navigation({ active }) {
+  const [open, setOpen] = useState(false);
+
+  function goTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    setOpen(false);
+  }
+
+  return (
+    <>
+      <header className="topbar">
+        <button className="wordmark" onClick={() => goTo("cover")} aria-label="Back to cover">
+          <span className="wordmark-monogram">P</span>
+          <span>THE PRINCESS DIARIES</span>
+        </button>
+        <span className="topbar-edition">A BIRTHDAY EDITION <span>✳</span> 01 / 01</span>
+        <button className="mobile-menu-button" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"}>
+          {open ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </header>
+      <nav className={`chapter-nav ${open ? "chapter-nav-open" : ""}`} aria-label="Magazine chapters">
+        <span className="nav-caption">IN THIS EDITION</span>
+        {chapters.map((chapter) => (
+          <button
+            key={chapter.id}
+            className={`nav-link ${active === chapter.id ? "nav-link-active" : ""}`}
+            onClick={() => goTo(chapter.id)}
+            aria-current={active === chapter.id ? "location" : undefined}
+          >
+            <span className="nav-number">{chapter.number}</span>
+            <span>{chapter.label}</span>
+          </button>
+        ))}
+        <span className="nav-flourish">with love, always <span>♡</span></span>
+      </nav>
+    </>
+  );
+}
+
+function SectionHeading({ eyebrow, title, description, number }) {
+  return (
+    <div className="section-heading">
+      <div>
+        <p className="eyebrow"><span className="eyebrow-star">✳</span>{eyebrow}</p>
+        <h2>{title}</h2>
+        {description && <p className="section-description">{description}</p>}
+      </div>
+      <span className="section-number">{number} <span>—</span> 06</span>
+    </div>
+  );
+}
+
+function ArtDirection({ chapter }) {
+  return (
+    <div className={`art-direction art-direction-${chapter}`} aria-hidden="true">
+      {aestheticArtDirection[chapter].map((image, index) => (
+        <img
+          className={`art-direction-image art-direction-image-${index + 1}`}
+          src={image.src}
+          alt=""
+          key={image.source}
+          loading={chapter === "cover" ? "eager" : "lazy"}
+          decoding="async"
+        />
+      ))}
+    </div>
+  );
+}
+
+function PhotoArtwork({ index }) {
+  return (
+    <div className={`photo-artwork photo-artwork-${index + 1}`} aria-hidden="true">
+      <span className="artwork-orbit" />
+      <span className="artwork-sun" />
+      <span className="artwork-stem artwork-stem-one" />
+      <span className="artwork-stem artwork-stem-two" />
+      <span className="artwork-label">{["PORTRAIT STUDY", "A NOTE IN THE MARGINS", "SOMEWHERE, SOMEDAY", "KEPT CLOSE"][index]}</span>
+      <span className="artwork-numeral">0{index + 1}</span>
+    </div>
+  );
+}
+
+function GirlSection({ onOpenPhoto }) {
+  return (
+    <section className="chapter girl-section" id="the-girl">
+      <ArtDirection chapter="girl" />
+      <div className="chapter-inner">
+        <SectionHeading
+          eyebrow="A STUDY IN HER"
+          title={<>The girl<br /><em>in every frame.</em></>}
+          description="A little gallery for the moments that make her, her."
+          number="02"
+        />
+        <div className="gallery-grid">
+          {photographs.map((photo, index) => (
+            <button
+              className={`gallery-photo gallery-photo-${index + 1} ${index < 4 ? "gallery-photo-polaroid" : ""}`}
+              key={photo.id}
+              onClick={() => onOpenPhoto(index)}
+              aria-label={`Open photograph: ${photo.caption}`}
+            >
+              <span className="polaroid-image">
+                <img src={photo.image} alt={photo.alt} loading="lazy" decoding="async" />
+                <span className="photo-corner">✳</span>
+              </span>
+              <span className="polaroid-caption">{photo.caption}</span>
+              <span className="polaroid-note">{photo.note}</span>
+            </button>
+          ))}
+        </div>
+        <p className="gallery-handwritten">the best things are kept close <span>♡</span></p>
+        <div className="moving-memories">
+          <div className="moving-memories-heading">
+            <p className="eyebrow"><span className="eyebrow-star">✳</span>CLIPS FROM THE CAMERA ROLL</p>
+            <h3>A little more<br /><em>in motion.</em></h3>
+            <p>Two small moments, just as they were captured.</p>
+          </div>
+          <div className="filmstrip">
+            {videos.map((video, index) => (
+              <figure className={`film-frame film-frame-${index + 1}`} key={video.id}>
+                <video src={video.src} controls playsInline preload="none" aria-label={`Personal video clip ${index + 1}`} />
+                <figcaption>{video.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Lightbox({ photoIndex, setPhotoIndex, onClose }) {
+  useEffect(() => {
+    function onKeyDown(event) {
+      if (event.key === "Escape") onClose();
+      if (event.key === "ArrowRight") setPhotoIndex((photoIndex + 1) % photographs.length);
+      if (event.key === "ArrowLeft") setPhotoIndex((photoIndex - 1 + photographs.length) % photographs.length);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose, photoIndex, setPhotoIndex]);
+  const photo = photographs[photoIndex];
+  return (
+    <motion.div className="lightbox-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+      <motion.div className="lightbox-card" initial={{ y: 18, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 12, scale: 0.98 }} onClick={(event) => event.stopPropagation()}>
+        <button className="lightbox-close" onClick={onClose} aria-label="Close photograph"><X size={20} /></button>
+        <button className="lightbox-arrow lightbox-prev" onClick={() => setPhotoIndex((photoIndex - 1 + photographs.length) % photographs.length)} aria-label="Previous photograph"><ArrowLeft size={18} /></button>
+        <div className="lightbox-image"><img src={photo.image} alt={photo.alt} decoding="async" /></div>
+        <p className="lightbox-caption">{photo.caption}</p>
+        <button className="lightbox-arrow lightbox-next" onClick={() => setPhotoIndex((photoIndex + 1) % photographs.length)} aria-label="Next photograph"><ArrowRight size={18} /></button>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function UniverseSection() {
+  return (
+    <section className="chapter universe-section" id="universe">
+      <div className="chapter-inner">
+        <SectionHeading
+          eyebrow="ALL THE THINGS SHE LOVES"
+          title={<>A universe,<br /><em>entirely her own.</em></>}
+          description="Five little windows into the things that make her world feel like hers."
+          number="03"
+        />
+        <div className="universe-grid">
+          {interests.map((interest, index) => {
+            const Icon = interest.icon;
+            return (
+              <motion.article className={`universe-card universe-${interest.tone}`} key={interest.name} whileHover={{ y: -5 }} transition={{ duration: 0.25 }}>
+                {interest.art && (
+                  <div className={`universe-artwork universe-artwork-${interest.tone}`} aria-hidden="true">
+                    {interest.art.map((imageIndex, artIndex) => {
+                      const image = aestheticArtDirection.universe[imageIndex];
+                      return <img className={`universe-artwork-image universe-artwork-image-${artIndex + 1}`} src={image.src} alt="" key={image.source} loading="lazy" decoding="async" />;
+                    })}
+                  </div>
+                )}
+                <span className="universe-stamp">{interest.stamp}</span>
+                <span className="universe-index">0{index + 1}</span>
+                <div className="universe-icon"><Icon size={28} strokeWidth={1.15} /></div>
+                <div className="universe-copy">
+                  <p className="eyebrow">{interest.kicker}</p>
+                  <h3>{interest.name}</h3>
+                  <p>{interest.detail}</p>
+                </div>
+                {interest.tone === "travel" && <span className="travel-route">PARIS <span>· · · · ·</span> TOKYO</span>}
+                {interest.tone === "tennis" && <span className="court-line" />}
+              </motion.article>
+            );
+          })}
+        </div>
+        <p className="universe-footnote">COLLECTED WITH ADMIRATION <span>✳</span></p>
+      </div>
+    </section>
+  );
+}
+
+function MusicSection() {
+  const audioRef = useRef(null);
+  const fileInputRef = useRef(null);
+  const objectUrlRef = useRef("");
+  const [track, setTrack] = useState(songs[0] ?? null);
+  const [playing, setPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(0.75);
+  const [error, setError] = useState("");
+  const associatedPhoto = photographs.find((photo) => photo.id === track?.photoId);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return undefined;
+    const updateTime = () => setProgress(audio.currentTime || 0);
+    const updateDuration = () => setDuration(audio.duration || 0);
+    const onEnded = () => setPlaying(false);
+    audio.addEventListener("timeupdate", updateTime);
+    audio.addEventListener("loadedmetadata", updateDuration);
+    audio.addEventListener("ended", onEnded);
+    return () => {
+      audio.removeEventListener("timeupdate", updateTime);
+      audio.removeEventListener("loadedmetadata", updateDuration);
+      audio.removeEventListener("ended", onEnded);
+    };
+  }, [track]);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = volume;
+  }, [volume, track]);
+
+  useEffect(() => () => {
+    if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+  }, []);
+
+  async function togglePlayback() {
+    if (!track || !audioRef.current) {
+      fileInputRef.current?.click();
+      return;
+    }
+    setError("");
+    if (playing) {
+      audioRef.current.pause();
+      setPlaying(false);
+      return;
+    }
+    try {
+      await audioRef.current.play();
+      setPlaying(true);
+    } catch (playError) {
+      setPlaying(false);
+      setError(`This track could not be played: ${playError.message}`);
+    }
+  }
+
+  function handleAudioFile(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    audioRef.current?.pause();
+    if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+    objectUrlRef.current = URL.createObjectURL(file);
+    setTrack({ title: file.name.replace(/\.[^.]+$/, ""), artist: "A song picked for her", src: objectUrlRef.current });
+    setProgress(0);
+    setDuration(0);
+    setPlaying(false);
+    setError("");
+    if (audioRef.current) audioRef.current.load();
+  }
+
+  function chooseTrack(nextTrack) {
+    audioRef.current?.pause();
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = "";
+    }
+    setTrack(nextTrack);
+    setProgress(0);
+    setDuration(0);
+    setPlaying(false);
+    setError("");
+  }
+
+  function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+    return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+  }
+
+  return (
+    <section className="chapter soundtrack-section" id="soundtrack">
+      <ArtDirection chapter="soundtrack" />
+      <div className="chapter-inner">
+        <SectionHeading
+          eyebrow="A SIDE / B SIDE"
+          title={<>The soundtrack<br /><em>of her world.</em></>}
+          description="A song for the photographs, the daydreams, and everything in between."
+          number="04"
+        />
+        <div className="record-layout">
+          <div className="record-stage">
+            <div className={`vinyl ${playing ? "vinyl-playing" : ""}`}>
+              <span className="vinyl-grooves" />
+              <span className="vinyl-label"><span>THE</span><strong>R</strong><span>DIARIES</span></span>
+            </div>
+            {associatedPhoto && (
+              <div className="record-photo">
+                <div className="record-photo-image">
+                  {associatedPhoto.image ? <img src={associatedPhoto.image} alt={associatedPhoto.caption} /> : <PhotoArtwork index={photographs.indexOf(associatedPhoto)} />}
+                </div>
+                <span>{associatedPhoto.caption}</span>
+              </div>
+            )}
+            <span className="record-spark record-spark-one">✳</span>
+            <span className="record-spark record-spark-two">✦</span>
+            <span className="record-note">press play,<br />stay awhile</span>
+          </div>
+          <div className="player-panel">
+            <p className="eyebrow"><Headphones size={14} /> THE LISTENING ROOM</p>
+            <h3>{track?.title ?? "A song for this page."}</h3>
+            <p className="track-artist">{track?.artist ?? "Your soundtrack starts with a song you love."}{track?.collection && <span> · {track.collection}</span>}</p>
+            <div className="track-wave" aria-hidden="true">{Array.from({ length: 38 }, (_, index) => <i key={index} style={{ "--bar": `${12 + ((index * 17 + 11) % 28)}px` }} />)}</div>
+            <div className="progress-row">
+              <span>{formatTime(progress)}</span>
+              <input aria-label="Track progress" type="range" min="0" max={duration || 0} step="0.1" value={Math.min(progress, duration || 0)} onChange={(event) => {
+                if (audioRef.current) audioRef.current.currentTime = Number(event.target.value);
+              }} />
+              <span>{formatTime(duration)}</span>
+            </div>
+            <div className="player-controls">
+              <button className="play-button" onClick={togglePlayback} aria-label={playing ? "Pause music" : "Play music"}>
+                {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
+              </button>
+              <span className="play-label">{playing ? "NOW PLAYING" : track ? "PLAY THIS TRACK" : "ADD A SONG TO BEGIN"}</span>
+              <label className="volume-control" aria-label="Volume">
+                <Volume2 size={16} />
+                <input type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => setVolume(Number(event.target.value))} aria-label="Volume" />
+              </label>
+            </div>
+            {error && <p className="player-error" role="alert">{error}</p>}
+            <button className="add-track-button" onClick={() => fileInputRef.current?.click()}>
+              {track ? "CHOOSE ANOTHER SONG" : "CHOOSE AN MP3"} <span>＋</span>
+            </button>
+            <input ref={fileInputRef} className="visually-hidden" type="file" accept="audio/mpeg,audio/mp3,.mp3" onChange={handleAudioFile} />
+            {track?.src && <audio ref={audioRef} src={track.src} preload="metadata" />}
+            {songs.length > 0 && (
+              <div className="track-list">
+                <p>IN THE ROTATION</p>
+                {songs.map((song) => (
+                  <button className={`track-list-item ${track?.id === song.id ? "track-list-item-active" : ""}`} key={song.id} onClick={() => chooseTrack(song)}>
+                    <span>{song.title}</span>
+                    <span>{photographs.find((photo) => photo.id === song.photoId)?.caption ?? song.collection ?? song.artist}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+        <p className="music-footnote">NO AUTOPLAY, JUST PRESS PLAY WHEN YOU'RE READY <span>♡</span></p>
+      </div>
+    </section>
+  );
+}
+
+function LettersSection() {
+  return (
+    <section className="chapter letters-section" id="letters">
+      <ArtDirection chapter="letters" />
+      <div className="chapter-inner">
+        <SectionHeading
+          eyebrow="THINGS THAT DESERVE TO BE SAID"
+          title={<>Love, in the<br /><em>handwritten kind.</em></>}
+          description="A space for the words you want her to keep."
+          number="05"
+        />
+        <div className="letters-grid">
+          {letters.map((letter, index) => (
+            <article className={`letter-card letter-card-${index + 1}`} key={letter.label}>
+              <span className="letter-index">NO. 0{index + 1}</span>
+              <span className="letter-flower">✳</span>
+              <h3>{letter.label}</h3>
+              <p>{letter.text || "A little space for your words, when you're ready."}</p>
+              <span className="letter-signoff">with love, ♡</span>
+            </article>
+          ))}
+        </div>
+        <p className="letters-note">YOUR WORDS WILL MAKE THIS CHAPTER COMPLETE</p>
+      </div>
+    </section>
+  );
+}
+
+function Envelope({ opened, onOpen }) {
+  return (
+    <button className={`envelope ${opened ? "envelope-open" : ""}`} onClick={onOpen} aria-label={opened ? "Close the birthday letter" : "Open the birthday letter"}>
+      <span className="envelope-letter">
+        <span className="envelope-letter-top">TO MY FAVORITE PERSON</span>
+        <span className="envelope-letter-title">A letter<br />for you.</span>
+        <span className="envelope-letter-bottom">WITH ALL MY LOVE <span>♡</span></span>
+      </span>
+      <span className="envelope-body" />
+      <span className="envelope-flap" />
+      <span className="envelope-seal">R</span>
+    </button>
+  );
+}
+
+function FinalSection() {
+  const [opened, setOpened] = useState(false);
+  return (
+    <section className="chapter final-section" id="final-chapter">
+      <ArtDirection chapter="finalChapter" />
+      <div className="final-inner">
+        <p className="eyebrow"><span className="eyebrow-star">✳</span>THE LAST PAGE, FOR NOW</p>
+        <h2>To be continued,<br /><em>beautifully.</em></h2>
+        <p className="final-intro">Some things are best said in a letter. This one is waiting for yours.</p>
+        <Envelope opened={opened} onOpen={() => setOpened(!opened)} />
+        <AnimatePresence>
+          {opened && (
+            <motion.div className="letter-reveal" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.35 }}>
+              <span className="letter-reveal-kicker">A LETTER FOR RITIKA</span>
+              <p>{birthdayLetter || "Your birthday letter will live here, in your own words."}</p>
+              <span className="letter-reveal-signature">with all my love, always <span>♡</span></span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+        {!opened && <p className="envelope-prompt">TAP TO OPEN YOUR LETTER <ArrowDown size={13} /></p>}
+        <div className="final-colophon"><span>THE PRINCESS DIARIES</span><span>MADE WITH LOVE, FOR RITIKA</span><span>END OF ISSUE 01 <Heart size={12} /></span></div>
+      </div>
+    </section>
+  );
+}
+
+function CoverSection() {
+  function enter() {
+    document.getElementById("the-girl")?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  return (
+    <section className="cover-section" id="cover">
+      <div className="cover-paper">
+        <ArtDirection chapter="cover" />
+        <div className="cover-masthead">
+          <span>AN EDITION MADE JUST FOR YOU</span>
+          <span>ISSUE NO. 01 <i>✳</i> THE BIRTHDAY ISSUE</span>
+        </div>
+        <div className="cover-title-wrap">
+          <span className="cover-overline">THE</span>
+          <h1>Princess<br /><em>Diaries</em></h1>
+          <span className="cover-deck">A LITTLE BOOK OF EVERYTHING<br />THAT MAKES YOU, YOU.</span>
+        </div>
+        <div className="cover-still-life">
+          <span className="still-life-halo" />
+          <figure className="cover-photo">
+            <img src={coverPortrait.image} alt={coverPortrait.alt} fetchpriority="high" decoding="async" />
+            <figcaption>RITIKA · A PORTRAIT</figcaption>
+          </figure>
+          <span className="cover-photo-flourish" aria-hidden="true">✳</span>
+        </div>
+        <div className="cover-side-note"><span>FOR RITIKA,</span><span>WITH LOVE</span></div>
+        <div className="cover-bottom">
+          <span>FASHION <i>·</i> FLOWERS <i>·</i> FARAWAY PLACES</span>
+          <button onClick={enter}>ENTER THE DIARIES <ArrowRight size={15} /></button>
+          <span>THE WORLD, THROUGH HER EYES</span>
+        </div>
+        <span className="cover-issue-seal">A<br /><i>♡</i><br />R</span>
+      </div>
+      <span className="cover-sideways">A KEEPSAKE IN SIX CHAPTERS</span>
+    </section>
+  );
+}
+
+export default function App() {
+  const active = useActiveChapter();
+  const [photoIndex, setPhotoIndex] = useState(null);
+  return (
+    <>
+      <Navigation active={active} />
+      <main>
+        <CoverSection />
+        <GirlSection onOpenPhoto={setPhotoIndex} />
+        <UniverseSection />
+        <MusicSection />
+        <LettersSection />
+        <FinalSection />
+      </main>
+      <AnimatePresence>
+        {photoIndex !== null && <Lightbox photoIndex={photoIndex} setPhotoIndex={setPhotoIndex} onClose={() => setPhotoIndex(null)} />}
+      </AnimatePresence>
+      <a className="back-to-top" href="#cover" aria-label="Back to cover"><ArrowDown size={16} /></a>
+    </>
+  );
+}
