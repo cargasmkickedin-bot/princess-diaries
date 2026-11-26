@@ -62,6 +62,7 @@ const interests = [
     icon: BriefcaseBusiness,
     tone: "finance",
     stamp: "EST. FUTURE",
+    artImage: "/photos/fav/editorial/references/images.jpeg",
   },
 ];
 
@@ -172,6 +173,15 @@ function GirlSection({ onOpenPhoto }) {
   return (
     <section className="chapter girl-section" id="the-girl">
       <ArtDirection chapter="girl" />
+      <div className="gallery-floral-accents" aria-hidden="true">
+        <img
+          className="gallery-floral-accent gallery-floral-accent-lilies"
+          src={aestheticArtDirection.universe[1].src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <div className="chapter-inner">
         <SectionHeading
           eyebrow="A STUDY IN HER"
@@ -256,9 +266,11 @@ function UniverseSection() {
             const Icon = interest.icon;
             return (
               <motion.article className={`universe-card universe-${interest.tone}`} key={interest.name} whileHover={{ y: -5 }} transition={{ duration: 0.25 }}>
-                {interest.art && (
+                {(interest.art || interest.artImage) && (
                   <div className={`universe-artwork universe-artwork-${interest.tone}`} aria-hidden="true">
-                    {interest.art.map((imageIndex, artIndex) => {
+                    {interest.artImage ? (
+                      <img className="universe-artwork-image" src={interest.artImage} alt="" loading="lazy" decoding="async" />
+                    ) : interest.art.map((imageIndex, artIndex) => {
                       const image = aestheticArtDirection.universe[imageIndex];
                       return <img className={`universe-artwork-image universe-artwork-image-${artIndex + 1}`} src={image.src} alt="" key={image.source} loading="lazy" decoding="async" />;
                     })}
@@ -266,7 +278,7 @@ function UniverseSection() {
                 )}
                 <span className="universe-stamp">{interest.stamp}</span>
                 <span className="universe-index">0{index + 1}</span>
-                <div className="universe-icon"><Icon size={28} strokeWidth={1.15} /></div>
+                {!interest.artImage && <div className="universe-icon"><Icon size={28} strokeWidth={1.15} /></div>}
                 <div className="universe-copy">
                   <p className="eyebrow">{interest.kicker}</p>
                   <h3>{interest.name}</h3>
