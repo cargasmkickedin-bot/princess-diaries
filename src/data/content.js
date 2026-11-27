@@ -244,6 +244,20 @@ export const photographs = [
     caption: "A little ride together",
     note: "KEPT CLOSE",
   },
+  {
+    id: "new-portrait",
+    image: "/photos/Ritika/new.JPG",
+    alt: "A portrait of Ritika.",
+    caption: "A new page in her story",
+    note: "FRESHLY KEPT",
+  },
+  {
+    id: "new-selfie",
+    image: "/photos/Ritika/new2.PNG",
+    alt: "Ritika smiling in a close-up selfie.",
+    caption: "A smile to come back to",
+    note: "KEPT CLOSE",
+  },
 ];
 
 export const coverPortrait = {

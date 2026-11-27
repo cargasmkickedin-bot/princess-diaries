@@ -203,7 +203,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .film-frame figcaption { padding-top: 7px; color: #725e53; font: 13px "Caveat", cursive; text-align: center; }
 
 .universe-section { background: #eee3d7; }
-.universe-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; }
+.universe-section .section-heading { position: relative; z-index: 1; }
+.universe-portrait { position: absolute; z-index: 0; top: 118px; right: 20px; width: min(230px, 25%); height: 220px; object-fit: cover; object-position: center top; opacity: .76; mix-blend-mode: multiply; filter: saturate(.72); mask-image: radial-gradient(ellipse at 50% 38%, #000 44%, transparent 78%); pointer-events: none; }
+.universe-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; }
 .universe-card { min-height: 245px; position: relative; padding: 22px 19px 19px; border: 1px solid rgba(68, 53, 47, .2); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
 .universe-card::before { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(var(--universe-wash-top), var(--universe-wash-bottom)); }
 .universe-artwork { position: absolute; z-index: 0; inset: 0; overflow: hidden; }
@@ -443,6 +445,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .filmstrip { width: min(100%, 380px); margin: 0 auto; gap: 9px; padding: 15px 11px; }
   .film-frame { padding: 5px 5px 7px; }
   .film-frame figcaption { font-size: 12px; }
+  .universe-portrait { display: none; }
   .universe-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .universe-card:nth-child(n) { grid-column: span 1; min-height: 220px; padding: 17px 13px 15px; }
   .universe-card:nth-child(5) { grid-column: 1 / -1; min-height: 175px; }

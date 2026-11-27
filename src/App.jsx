@@ -194,7 +194,7 @@ function GirlSection({ onOpenPhoto }) {
             <button
               className={`gallery-photo gallery-photo-${index + 1} ${index < 4 ? "gallery-photo-polaroid" : ""}`}
               key={photo.id}
-              onClick={() => onOpenPhoto(index)}
+              onClick={() => onOpenPhoto(photographs.indexOf(photo))}
               aria-label={`Open photograph: ${photo.caption}`}
             >
               <span className="polaroid-image">
@@ -255,6 +255,14 @@ function UniverseSection() {
   return (
     <section className="chapter universe-section" id="universe">
       <div className="chapter-inner">
+        <img
+          className="universe-portrait"
+          src="/photos/Ritika/special.png"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
         <SectionHeading
           eyebrow="ALL THE THINGS SHE LOVES"
           title={<>A universe,<br /><em>entirely her own.</em></>}
