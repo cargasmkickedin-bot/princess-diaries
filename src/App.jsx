@@ -16,7 +16,7 @@ import {
   Volume2,
   X,
 } from "lucide-react";
-import { aestheticArtDirection, birthdayLetter, chapters, coverPortrait, letters, photographs, songs, videos } from "./data/content.js";
+import { aestheticArtDirection, birthdayLetter, chapters, coverPortrait, photographs, songs, videos } from "./data/content.js";
 
 const interests = [
   {
@@ -134,7 +134,7 @@ function SectionHeading({ eyebrow, title, description, number }) {
         <h2>{title}</h2>
         {description && <p className="section-description">{description}</p>}
       </div>
-      <span className="section-number">{number} <span>—</span> 06</span>
+      <span className="section-number">{number} <span>—</span> 05</span>
     </div>
   );
 }
@@ -205,6 +205,14 @@ function GirlSection({ onOpenPhoto }) {
               <span className="polaroid-note">{photo.note}</span>
             </button>
           ))}
+          <img
+            className="gallery-paris-scene"
+            src={aestheticArtDirection.galleryScene[0].src}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <p className="gallery-handwritten">the best things are kept close <span>♡</span></p>
         <div className="moving-memories">
@@ -254,6 +262,7 @@ function Lightbox({ photoIndex, setPhotoIndex, onClose }) {
 function UniverseSection() {
   return (
     <section className="chapter universe-section" id="universe">
+      <ArtDirection chapter="letters" />
       <div className="chapter-inner">
         <img
           className="universe-portrait"
@@ -467,34 +476,6 @@ function MusicSection() {
   );
 }
 
-function LettersSection() {
-  return (
-    <section className="chapter letters-section" id="letters">
-      <ArtDirection chapter="letters" />
-      <div className="chapter-inner">
-        <SectionHeading
-          eyebrow="THINGS THAT DESERVE TO BE SAID"
-          title={<>Love, in the<br /><em>handwritten kind.</em></>}
-          description="A space for the words you want her to keep."
-          number="05"
-        />
-        <div className="letters-grid">
-          {letters.map((letter, index) => (
-            <article className={`letter-card letter-card-${index + 1}`} key={letter.label}>
-              <span className="letter-index">NO. 0{index + 1}</span>
-              <span className="letter-flower">✳</span>
-              <h3>{letter.label}</h3>
-              <p>{letter.text || "A little space for your words, when you're ready."}</p>
-              <span className="letter-signoff">with love, ♡</span>
-            </article>
-          ))}
-        </div>
-        <p className="letters-note">YOUR WORDS WILL MAKE THIS CHAPTER COMPLETE</p>
-      </div>
-    </section>
-  );
-}
-
 function Envelope({ opened, onOpen }) {
   return (
     <button className={`envelope ${opened ? "envelope-open" : ""}`} onClick={onOpen} aria-label={opened ? "Close the birthday letter" : "Open the birthday letter"}>
@@ -570,7 +551,7 @@ function CoverSection() {
         </div>
         <span className="cover-issue-seal">A<br /><i>♡</i><br />R</span>
       </div>
-      <span className="cover-sideways">A KEEPSAKE IN SIX CHAPTERS</span>
+      <span className="cover-sideways">A KEEPSAKE IN FIVE CHAPTERS</span>
     </section>
   );
 }
@@ -586,7 +567,6 @@ export default function App() {
         <GirlSection onOpenPhoto={setPhotoIndex} />
         <UniverseSection />
         <MusicSection />
-        <LettersSection />
         <FinalSection />
       </main>
       <AnimatePresence>

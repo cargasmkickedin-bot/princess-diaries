@@ -14,10 +14,9 @@ Create a production build with `npm run build`, or preview it with `npm run prev
 ## Add your personal content
 
 - **Photographs:** put image files in `public/photos/Ritika/`, then update the `photographs` list in `src/data/content.js` with paths such as `/photos/Ritika/portrait.jpg`, descriptive alt text, and captions. The gallery lazy-loads images; the lightbox keeps each image's original aspect ratio.
-- **Visual references:** the 34 travel, flower, fashion, and interest images live in `public/photos/fav/` and are art-directed across all six chapters. Keep these originals; their smaller WebP derivatives live in `public/photos/fav/editorial/references/`, with chapter assignments in `aestheticArtDirection` in `src/data/content.js`.
+- **Visual references:** the 34 travel, flower, fashion, and interest images live in `public/photos/fav/` and are art-directed across all five chapters. Keep these originals; their smaller WebP derivatives live in `public/photos/fav/editorial/references/`, with chapter assignments in `aestheticArtDirection` in `src/data/content.js`.
 - **Videos:** put video files in `public/photos/Ritika/` and add entries to the `videos` list in `src/data/content.js`. The film-strip uses native controls and does not autoplay or preload clips.
 - **Songs:** put MP3s in `public/music/`, then add entries to the `songs` list in `src/data/content.js` with `id`, `title`, `artist`, `src`, and either a `photoId` matching one of the photographs or a `collection` name. The player associates each song with its photo or collection and never autoplays. You can also choose an MP3 from the player while the site is open.
-- **Shayaris, quotes, and notes:** fill in the `letters` list in `src/data/content.js`. Until then, the cards show neutral placeholders.
 - **Birthday letter:** fill in `birthdayLetter` in `src/data/content.js`.
 
 For example, a song entry can look like:

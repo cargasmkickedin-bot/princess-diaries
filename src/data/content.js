@@ -3,8 +3,7 @@ export const chapters = [
   { id: "the-girl", number: "02", label: "The girl" },
   { id: "universe", number: "03", label: "Her universe" },
   { id: "soundtrack", number: "04", label: "The soundtrack" },
-  { id: "letters", number: "05", label: "Love letters" },
-  { id: "final-chapter", number: "06", label: "The final chapter" },
+  { id: "final-chapter", number: "05", label: "The final chapter" },
 ];
 
 const referenceAsset = (source) => ({
@@ -47,11 +46,11 @@ export const aestheticArtDirection = {
   ].map(referenceAsset),
   letters: [
     "lv1.jpg",
-    "paris 2.jpg",
     "tennis 2.png",
     "tulips 3.png",
     "tulips 4.jpg",
   ].map(referenceAsset),
+  galleryScene: ["paris 2.jpg"].map(referenceAsset),
   finalChapter: [
     "italy 2.jpg",
     "japan 3.png",
@@ -282,12 +281,5 @@ export const videos = [
 
 // Add local MP3s and associate each with a photoId above or a collection name.
 export const songs = [];
-
-// These fields are intentionally blank until personal writing is provided.
-export const letters = [
-  { label: "A little note", text: "" },
-  { label: "For your next chapter", text: "" },
-  { label: "A reminder", text: "" },
-];
 
 export const birthdayLetter = "";
