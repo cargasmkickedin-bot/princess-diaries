@@ -197,15 +197,31 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .moving-memories-heading h3 { margin: 0; font: 400 39px/.9 "Cormorant Garamond", serif; }
 .moving-memories-heading h3 em { color: var(--berry); font-weight: 400; }
 .moving-memories-heading > p:last-child { max-width: 190px; margin: 12px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
-.filmstrip { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px 14px; background: #44352f; }
+.filmstrip { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 12px; padding: 16px 14px; background: #44352f; }
 .filmstrip::before, .filmstrip::after { content: ""; position: absolute; left: 0; right: 0; height: 7px; background: radial-gradient(circle, #f5eedc 0 2px, transparent 2.5px) 0 0 / 17px 7px repeat-x; }
 .filmstrip::before { top: 4px; }
 .filmstrip::after { bottom: 4px; }
-.film-frame { min-width: 0; margin: 0; padding: 7px 7px 9px; background: #fffaf0; }
+.film-frame { min-width: 0; align-self: center; margin: 0; padding: 7px 7px 9px; background: #fffaf0; }
 .film-frame-1 { transform: rotate(-1.5deg); }
 .film-frame-2 { transform: rotate(1.5deg); }
-.film-frame video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: contain; background: #241e1b; }
+.film-frame-video { position: relative; display: block; width: 100%; overflow: hidden; padding: 0; border: 0; background: #241e1b; cursor: zoom-in; }
+.film-frame-video img { display: block; width: 100%; aspect-ratio: var(--video-ratio); object-fit: cover; object-position: center; transition: transform .35s ease; }
+.film-frame-video:hover img { transform: scale(1.035); }
+.film-frame-play { position: absolute; top: 50%; left: 50%; width: 43px; height: 43px; display: grid; place-items: center; padding-left: 2px; border: 1px solid rgba(255,250,240,.72); border-radius: 50%; color: #fffaf0; background: rgba(48,37,33,.38); box-shadow: 0 2px 12px rgba(0,0,0,.2); transform: translate(-50%, -50%); transition: background .2s, transform .2s; }
+.film-frame-video:hover .film-frame-play { background: rgba(143,52,79,.78); transform: translate(-50%, -50%) scale(1.06); }
 .film-frame figcaption { padding-top: 7px; color: #725e53; font: 13px "Caveat", cursive; text-align: center; }
+
+.cinematic-backdrop { position: fixed; z-index: 60; inset: 0; display: flex; flex-direction: column; min-width: 0; padding: clamp(18px, 4vw, 48px); color: #fffaf0; background: rgba(31, 24, 22, .97); backdrop-filter: blur(9px); }
+.cinematic-topbar { display: flex; align-items: center; justify-content: space-between; }
+.cinematic-kicker { color: rgba(255,250,240,.72); font-size: 8px; letter-spacing: .2em; }
+.cinematic-close, .cinematic-control-button { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(255,250,240,.35); border-radius: 50%; color: #fffaf0; background: rgba(255,250,240,.08); cursor: pointer; transition: background .2s, border-color .2s; }
+.cinematic-close:hover, .cinematic-control-button:hover { border-color: rgba(255,250,240,.75); background: rgba(255,250,240,.17); }
+.cinematic-stage { position: relative; flex: 1 1 auto; min-width: 0; width: 100%; min-height: 0; display: grid; place-items: center; padding: 18px 0; }
+.cinematic-video { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; aspect-ratio: var(--video-ratio); object-fit: contain; background: #171312; box-shadow: 0 18px 70px rgba(0,0,0,.48); }
+.cinematic-error { position: absolute; bottom: 18px; max-width: min(440px, 90%); margin: 0; padding: 10px 14px; color: #fffaf0; background: rgba(77,35,43,.9); font-size: 12px; line-height: 1.5; text-align: center; }
+.cinematic-controls { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 12px; width: min(620px, 100%); margin: 0 auto; padding: 11px 15px; border: 1px solid rgba(255,250,240,.16); border-radius: 30px; background: rgba(255,250,240,.08); }
+.cinematic-volume { width: clamp(70px, 14vw, 130px); accent-color: #e9bfc9; cursor: pointer; }
+.cinematic-caption { min-width: 0; margin-left: 5px; color: rgba(255,250,240,.82); font: 17px/1.1 "Caveat", cursive; text-align: center; }
 
 .universe-section { background: #eee3d7; }
 .universe-section .section-heading { position: relative; z-index: 1; }
@@ -462,7 +478,13 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .moving-memories-heading > p:last-child { max-width: 250px; }
   .filmstrip { width: min(100%, 380px); margin: 0 auto; gap: 9px; padding: 15px 11px; }
   .film-frame { padding: 5px 5px 7px; }
+  .film-frame-play { width: 36px; height: 36px; }
   .film-frame figcaption { font-size: 12px; }
+  .cinematic-backdrop { padding: 14px; }
+  .cinematic-stage { padding: 12px 0; }
+  .cinematic-controls { gap: 8px; padding: 8px 10px; }
+  .cinematic-control-button, .cinematic-close { width: 38px; height: 38px; }
+  .cinematic-caption { font-size: 15px; }
   .universe-portrait { display: none; }
   .universe-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .universe-card:nth-child(n) { grid-column: span 1; min-height: 220px; padding: 17px 13px 15px; }

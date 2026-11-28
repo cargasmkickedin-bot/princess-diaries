@@ -15,6 +15,7 @@ import {
   Play,
   Sparkles,
   Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 import { aestheticArtDirection, birthdayLetter, chapters, coverPortrait, photographs, personalRecording, songs, videos } from "./data/content.js";
@@ -170,7 +171,7 @@ function PhotoArtwork({ index }) {
   );
 }
 
-function GirlSection({ onOpenPhoto, onPlaySong }) {
+function GirlSection({ onOpenPhoto, onPlaySong, onOpenVideo }) {
   return (
     <section className="chapter girl-section" id="the-girl">
       <ArtDirection chapter="girl" />
@@ -232,7 +233,15 @@ function GirlSection({ onOpenPhoto, onPlaySong }) {
           <div className="filmstrip">
             {videos.map((video, index) => (
               <figure className={`film-frame film-frame-${index + 1}`} key={video.id}>
-                <video src={video.src} controls playsInline preload="none" aria-label={`Personal video clip ${index + 1}`} />
+                <button
+                  className="film-frame-video"
+                  style={{ "--video-ratio": video.aspectRatio }}
+                  onClick={() => onOpenVideo(video)}
+                  aria-label={`Play video: ${video.caption}`}
+                >
+                  <img src={video.poster} alt="" loading="lazy" decoding="async" />
+                  <span className="film-frame-play" aria-hidden="true"><Play size={19} fill="currentColor" /></span>
+                </button>
                 <figcaption>{video.caption}</figcaption>
               </figure>
             ))}
@@ -240,6 +249,155 @@ function GirlSection({ onOpenPhoto, onPlaySong }) {
         </div>
       </div>
     </section>
+  );
+}
+
+function CinematicPlayer({ video, onClose }) {
+  const videoRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [volume, setVolume] = useState(0.8);
+  const [isMuted, setIsMuted] = useState(false);
+  const [playbackError, setPlaybackError] = useState("");
+
+  useEffect(() => {
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const previousStyles = {
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width,
+      overflow: body.style.overflow,
+      paddingRight: body.style.paddingRight,
+    };
+    const returnFocus = document.activeElement;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+    body.style.paddingRight = `${scrollbarWidth}px`;
+    closeButtonRef.current?.focus();
+
+    function onKeyDown(event) {
+      if (event.key === "Escape") {
+        videoRef.current?.pause();
+        onClose(null);
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      Object.assign(body.style, previousStyles);
+      const root = document.documentElement;
+      const previousScrollBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, scrollY);
+      root.style.scrollBehavior = previousScrollBehavior;
+      returnFocus?.focus({ preventScroll: true });
+    };
+  }, [onClose]);
+
+  useEffect(() => {
+    if (videoRef.current) videoRef.current.volume = volume;
+  }, [volume]);
+
+  useEffect(() => {
+    const player = videoRef.current;
+    if (!player) return;
+    player.play().catch((error) => {
+      const detail = error instanceof Error ? error.message : "Playback is unavailable.";
+      setPlaybackError(`The video could not start: ${detail}`);
+    });
+  }, [video.src]);
+
+  function togglePlayback() {
+    const player = videoRef.current;
+    if (!player) return;
+    if (player.paused) {
+      player.play().then(() => setPlaybackError("")).catch((error) => {
+        const detail = error instanceof Error ? error.message : "Playback is unavailable.";
+        setPlaybackError(`The video could not start: ${detail}`);
+      });
+    } else {
+      player.pause();
+    }
+  }
+
+  function closePlayer() {
+    videoRef.current?.pause();
+    onClose(null);
+  }
+
+  return (
+    <motion.div
+      className="cinematic-backdrop"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.22 }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) closePlayer();
+      }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Video: ${video.caption}`}
+    >
+      <div className="cinematic-topbar">
+        <span className="cinematic-kicker">A LITTLE MORE IN MOTION</span>
+        <button className="cinematic-close" ref={closeButtonRef} onClick={closePlayer} aria-label="Close video player">
+          <X size={20} />
+        </button>
+      </div>
+      <div className="cinematic-stage">
+        <video
+          ref={videoRef}
+          className="cinematic-video"
+          src={video.src}
+          poster={video.poster}
+          style={{ "--video-ratio": video.aspectRatio }}
+          autoPlay
+          playsInline
+          preload="auto"
+          muted={isMuted}
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+          onEnded={() => setIsPlaying(false)}
+          onError={() => setPlaybackError("This video could not be loaded. Check that the video file is available and try again.")}
+        />
+        {playbackError && <p className="cinematic-error" role="status">{playbackError}</p>}
+      </div>
+      <div className="cinematic-controls" aria-label="Video controls">
+        <button className="cinematic-control-button" onClick={togglePlayback} aria-label={isPlaying ? "Pause video" : "Play video"}>
+          {isPlaying ? <Pause size={19} fill="currentColor" /> : <Play size={19} fill="currentColor" />}
+        </button>
+        <button
+          className="cinematic-control-button"
+          onClick={() => setIsMuted((muted) => !muted)}
+          aria-label={isMuted ? "Unmute video" : "Mute video"}
+        >
+          {isMuted || volume === 0 ? <VolumeX size={19} /> : <Volume2 size={19} />}
+        </button>
+        <input
+          className="cinematic-volume"
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value={volume}
+          onChange={(event) => {
+            const nextVolume = Number(event.target.value);
+            setVolume(nextVolume);
+            if (nextVolume > 0) setIsMuted(false);
+          }}
+          aria-label="Video volume"
+          aria-valuetext={`${Math.round(volume * 100)}%`}
+        />
+        <span className="cinematic-caption">{video.caption}</span>
+      </div>
+    </motion.div>
   );
 }
 
@@ -498,6 +656,7 @@ function CoverSection() {
 export default function App() {
   const active = useActiveChapter();
   const [photoIndex, setPhotoIndex] = useState(null);
+  const [activeVideo, setActiveVideo] = useState(null);
   const audioRef = useRef(null);
   const activeTrackRef = useRef(null);
   const activeObjectUrlRef = useRef("");
@@ -624,6 +783,7 @@ export default function App() {
         <GirlSection
           onOpenPhoto={setPhotoIndex}
           onPlaySong={(song) => playTrack({ ...song, kind: "gallery" })}
+          onOpenVideo={setActiveVideo}
         />
         <UniverseSection />
         <MusicSection
@@ -642,6 +802,7 @@ export default function App() {
       </main>
       <AnimatePresence>
         {photoIndex !== null && <Lightbox photoIndex={photoIndex} setPhotoIndex={setPhotoIndex} onClose={closePhoto} />}
+        {activeVideo !== null && <CinematicPlayer video={activeVideo} onClose={setActiveVideo} />}
       </AnimatePresence>
       <a className="back-to-top" href="#cover" aria-label="Back to cover"><ArrowDown size={16} /></a>
       <audio ref={audioRef} className="visually-hidden" preload="metadata" />

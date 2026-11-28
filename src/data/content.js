@@ -270,12 +270,16 @@ export const videos = [
   {
     id: "moving-memory-01",
     src: "/photos/Ritika/VIDEO-2026-11-26-00-18-32.mp4",
-    caption: "A moment in motion · 01",
+    poster: "/photos/Ritika/VIDEO-2026-11-26-00-18-32-poster.jpg",
+    aspectRatio: "9 / 16",
+    caption: "A little twirl, a little magic. Some moments are just too pretty to exist only once.",
   },
   {
     id: "moving-memory-02",
     src: "/photos/Ritika/VIDEO-2026-11-26-00-18-32(1).mp4",
-    caption: "A moment in motion · 02",
+    poster: "/photos/Ritika/VIDEO-2026-11-26-00-18-32(1)-poster.jpg",
+    aspectRatio: "16 / 9",
+    caption: "Some of my favourite memories are the ones where we're simply being ourselves.",
   },
 ];
 
