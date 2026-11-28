@@ -333,10 +333,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .envelope-open .envelope-letter { transform: translateY(-86px); z-index: 4; transition-delay: .24s; }
 .envelope-open .envelope-seal { opacity: 0; }
 .envelope-prompt { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 22px 0 0; color: #ddc2b9; font-size: 7px; letter-spacing: .18em; }
-.letter-reveal { width: min(370px, 100%); margin: 24px auto 0; padding: 19px 22px; background: #f5eedc; color: var(--espresso); text-align: left; box-shadow: 0 8px 24px rgba(20, 12, 10, .17); }
+.letter-reveal { width: min(620px, 100%); margin: 24px auto 0; padding: 28px 34px; background: #f5eedc; color: var(--espresso); text-align: left; box-shadow: 0 10px 28px rgba(20, 12, 10, .17); }
 .letter-reveal-kicker { color: var(--berry); font-size: 7px; letter-spacing: .17em; }
-.letter-reveal p { margin: 12px 0; font: 17px/1.4 "Caveat", cursive; color: #856d62; }
-.letter-reveal-signature { color: var(--berry); font: 15px "Caveat", cursive; }
+.letter-reveal p { margin: 16px 0 0; white-space: pre-line; font: 18px/1.55 "Caveat", cursive; color: #856d62; }
+.letter-reveal-signature { display: block; margin-top: 22px; color: var(--berry); font: 16px/1.4 "Caveat", cursive; text-align: right; }
 .final-colophon { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 106px; padding-top: 14px; border-top: 1px solid rgba(245,238,220,.25); color: #d2c0b5; font-size: 6px; letter-spacing: .17em; }
 .final-colophon span:last-child { display: flex; align-items: center; gap: 5px; }
 .final-colophon svg { color: #e4bdc4; }
@@ -480,6 +480,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .art-direction-finalChapter .art-direction-image-5 { left: 29%; width: 43%; opacity: .13; }
   .final-intro { font-size: 10px; }
   .envelope { margin-top: 72px; }
+  .letter-reveal { width: min(520px, 100%); padding: 22px 20px; }
+  .letter-reveal p { margin-top: 14px; font-size: 16px; line-height: 1.5; }
+  .letter-reveal-signature { margin-top: 18px; font-size: 15px; }
   .final-colophon { margin-top: 84px; font-size: 5px; letter-spacing: .08em; }
   .lightbox-backdrop { padding: 24px; }
   .lightbox-prev { left: -12px; transform: translateX(-50%); }

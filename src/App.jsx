@@ -62,7 +62,7 @@ const interests = [
     icon: BriefcaseBusiness,
     tone: "finance",
     stamp: "EST. FUTURE",
-    artImage: "/photos/fav/editorial/references/images.jpeg",
+    artImage: "/photos/fav/editorial/references/money-notes.png",
   },
 ];
 
@@ -505,7 +505,14 @@ function FinalSection() {
           {opened && (
             <motion.div className="letter-reveal" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.35 }}>
               <span className="letter-reveal-kicker">A LETTER FOR RITIKA</span>
-              <p>{birthdayLetter || "Your birthday letter will live here, in your own words."}</p>
+              {birthdayLetter
+                ? birthdayLetter
+                    .trim()
+                    .split(/\n\s*\n/)
+                    .map((paragraph, index) => (
+                      <p key={index}>{paragraph}</p>
+                    ))
+                : <p>Your birthday letter will live here, in your own words.</p>}
               <span className="letter-reveal-signature">with all my love, always <span>♡</span></span>
             </motion.div>
           )}

@@ -282,4 +282,25 @@ export const videos = [
 // Add local MP3s and associate each with a photoId above or a collection name.
 export const songs = [];
 
-export const birthdayLetter = "";
+export const birthdayLetter = `Happiest Birthday to one of the most elegant girls I know.
+
+Happy birthday to the girl who has always been my comfort, to the girl with the sweetest voice ever, and finally, happy birthday to my Princess. ❤️
+
+Okay, before you get mad at me for calling you a princess, I know you don't really like it when I do that. But let me explain.
+
+When I call you a princess, it's not something romantic. To me, a princess is someone I always want to give the best treatment to. Someone who deserves all the praise, happiness and success in life. Someone whose smile I never want to see fade. Someone I always want to see happy, even on the days when things aren't going her way. And don't worry, I won't be calling you princess all the time, but deep down in my heart, you'll always be one.
+
+And rest, Ritika, I guess I don't really need to emphasise how special and beautiful you are to me. If you ever doubt that, just listen to last year's birthday note. I think I've already said enough there. 😭❤️
+
+But there's something about you that I don't think I'll ever get tired of appreciating. You're genuinely beautiful, and I'm not just talking about how pretty you look. It's the elegance you carry, your little quirks, your smile, your voice, and the kindness in your heart. You have such a beautiful way of making people feel cared for. You have a heart of gold, and I hope you never let the world take away that softness in you.
+
+I always want to see you smiling, Ritika. Even if I can't fix every little thing that bothers you, I hope I can always be someone you can turn to. And honestly, I hope life never takes us so far apart that we become strangers. You're someone I really, really don't want to lose, and I'm grateful to have you in my life.
+
+I hope you have the most wonderful birthday, filled with all your favourite things, the people you love, countless little surprises, and more happiness than you can ask for. I hope you feel as special today as you truly are.
+
+And hopefully, I'll get to annoy you with birthday wishes for many, many more years.
+
+Happy Birthday, Ritika. I love you loads. Keep smiling, stay the way you are, and have the prettiest day ever. ❤️
+
+Lots of love,
+Saad`;
