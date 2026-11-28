@@ -296,7 +296,7 @@ export const songs = [
 ];
 
 export const personalRecording = {
-  title: "A little note, just for you",
+  title: "A little note, that always reminds of you",
   src: "/music/her voice.mp4",
 };
 
