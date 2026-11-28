@@ -167,6 +167,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .gallery-photo:hover { z-index: 4; transform: translateY(-3px); box-shadow: 3px 9px 19px rgba(75, 58, 46, .17); }
 .polaroid-image { position: relative; display: block; width: 100%; overflow: hidden; background: #e6d5cb; }
 .polaroid-image img { width: 100%; height: auto; display: block; }
+.gallery-photo-has-song .polaroid-image img { transition: transform .45s ease; }
+.gallery-photo-has-song:hover .polaroid-image img { transform: scale(1.035); }
+.photo-music-note { position: absolute; top: 9px; right: 9px; width: 25px; height: 25px; display: grid; place-items: center; border: 1px solid rgba(255,250,240,.76); border-radius: 50%; color: #fffaf0; background: rgba(68,53,47,.52); opacity: .9; }
 .gallery-photo:not(.gallery-photo-polaroid) .polaroid-caption { margin-top: 7px; }
 .gallery-photo:not(.gallery-photo-polaroid) .photo-corner { display: none; }
 .photo-artwork { height: 100%; width: 100%; position: relative; overflow: hidden; background: linear-gradient(155deg, #c99f8c 0%, #d9b8a9 48%, #ead8c7 100%); }
@@ -259,6 +262,23 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .art-direction-soundtrack .art-direction-image-5 { left: 0; bottom: 4%; width: 20%; height: 39%; opacity: .26; mask-image: linear-gradient(90deg, #000 0%, #000 82%, transparent 100%); }
 .art-direction-soundtrack .art-direction-image-6 { right: 22%; bottom: 0; width: 27%; height: 30%; opacity: .2; mask-image: radial-gradient(ellipse, #000 0%, #000 72%, transparent 100%); }
 .record-stage { position: relative; min-height: 370px; display: grid; place-items: center; }
+.cassette { position: relative; width: min(390px, 86vw); height: 240px; padding: 23px 27px 30px; border: 1px solid #aa8580; border-radius: 12px; background: linear-gradient(145deg, #d8b8aa, #cba69b 58%, #b98f88); box-shadow: 8px 14px 28px rgba(78, 47, 47, .2), inset 0 2px 3px rgba(255,255,255,.48), inset 0 -4px 8px rgba(81,50,48,.15); transform: rotate(-3deg); }
+.cassette-label { position: relative; height: 100%; padding: 11px 15px 9px; border: 1px solid rgba(143,52,79,.28); background: linear-gradient(135deg, #f8eedc, #ead7c9); box-shadow: inset 0 0 0 4px rgba(255,250,240,.42); color: var(--berry); text-align: center; }
+.cassette-label > span { display: block; font-size: 6px; letter-spacing: .17em; }
+.cassette-label > strong { display: block; margin: 5px 0 8px; overflow: hidden; font: 20px/1.1 "Cormorant Garamond", serif; white-space: nowrap; text-overflow: ellipsis; }
+.cassette-window { position: relative; width: 75%; height: 66px; margin: 0 auto 7px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border: 1px solid rgba(68,53,47,.35); border-radius: 5px; background: linear-gradient(180deg, #51403a, #342c2a); box-shadow: inset 0 2px 5px rgba(0,0,0,.32); }
+.cassette-reel { position: relative; z-index: 1; width: 40px; height: 40px; display: grid; place-items: center; border: 3px solid #ddc4a6; border-radius: 50%; background: radial-gradient(circle, #cda699 0 4px, #79605a 5px 8px, #d4b8a2 9px 10px, #8b6a62 11px 100%); box-shadow: 0 0 0 2px rgba(255,250,240,.2); }
+.cassette-reel i { width: 12px; height: 12px; border: 1px solid rgba(255,250,240,.65); border-radius: 50%; background: #5a4945; }
+.cassette-tape { position: absolute; left: 25%; right: 25%; height: 16px; border-top: 2px solid #d6b79c; border-bottom: 2px solid #d6b79c; }
+.cassette-playing .cassette-reel { animation: cassette-spin 4s linear infinite; }
+@keyframes cassette-spin { to { transform: rotate(360deg); } }
+.cassette-details { position: absolute; left: 33%; right: 33%; bottom: 11px; display: flex; justify-content: space-between; }
+.cassette-details i { width: 8px; height: 3px; border-radius: 2px; background: rgba(90,63,59,.55); }
+.cassette-screw { position: absolute; width: 6px; height: 6px; border: 1px solid rgba(89,61,57,.56); border-radius: 50%; background: #e5cbbc; }
+.cassette-screw-one { top: 11px; left: 12px; }
+.cassette-screw-two { top: 11px; right: 12px; }
+.cassette-screw-three { bottom: 9px; left: 12px; }
+.cassette-screw-four { right: 12px; bottom: 9px; }
 .record-photo { position: absolute; z-index: 2; left: 0; bottom: 8%; width: 103px; padding: 6px 6px 9px; background: #fffaf0; box-shadow: 2px 6px 17px rgba(75, 58, 46, .18); transform: rotate(-7deg); }
 .record-photo-image { width: 100%; aspect-ratio: .9; overflow: hidden; background: #dfc5b7; }
 .record-photo-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -280,6 +300,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .track-artist { margin: 8px 0 20px; font-size: 9px; color: var(--muted); }
 .track-wave { height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 3px; border-bottom: 1px solid rgba(143, 52, 79, .19); }
 .track-wave i { display: block; flex: 1; max-width: 3px; height: var(--bar); background: rgba(143, 52, 79, .45); border-radius: 2px; }
+.track-wave-playing i { animation: sound-wave .85s ease-in-out infinite alternate; transform-origin: center; }
+.track-wave-playing i:nth-child(3n) { animation-delay: -.55s; }
+.track-wave-playing i:nth-child(3n + 1) { animation-delay: -.25s; }
+@keyframes sound-wave { to { transform: scaleY(.25); opacity: .55; } }
 .progress-row { display: flex; align-items: center; gap: 9px; margin: 11px 0 22px; font-size: 8px; color: var(--muted); }
 .progress-row input, .volume-control input { min-width: 0; accent-color: var(--berry); height: 3px; cursor: pointer; }
 .progress-row input { flex: 1; }
@@ -298,6 +322,11 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .track-list-item span:last-child { align-self: center; color: #8d7a71; font-size: 7px; text-align: right; }
 .track-list-item-active span:first-child { color: var(--berry); }
 .player-error { color: #a32e42; font-size: 10px; line-height: 1.5; }
+.gallery-audio-player { position: fixed; z-index: 18; left: 22px; bottom: 19px; max-width: min(310px, calc(100vw - 90px)); display: flex; align-items: center; gap: 11px; padding: 10px 12px; border: 1px solid rgba(143,52,79,.27); background: rgba(255,250,243,.96); box-shadow: 0 5px 20px rgba(67,45,37,.14); color: var(--berry); backdrop-filter: blur(8px); }
+.gallery-audio-player > span { min-width: 0; display: flex; flex-direction: column; overflow: hidden; font: 16px/1.1 "Cormorant Garamond", serif; white-space: nowrap; text-overflow: ellipsis; }
+.gallery-audio-player small { margin-bottom: 3px; color: var(--muted); font: 6px "DM Sans", sans-serif; letter-spacing: .15em; }
+.gallery-audio-player button { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border: 1px solid rgba(143,52,79,.25); border-radius: 50%; background: transparent; color: var(--berry); cursor: pointer; }
+.gallery-audio-player button:hover { background: #f6e8e8; }
 .music-footnote { margin: 38px 0 0; text-align: center; font-size: 7px; letter-spacing: .18em; color: #9d7c7c; }
 .music-footnote span { padding-left: 5px; color: var(--berry); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -456,6 +485,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .court-line { width: 42%; right: 7%; }
   .record-layout { grid-template-columns: 1fr; gap: 12px; }
   .record-stage { min-height: 290px; }
+  .cassette { width: min(340px, 91vw); height: 215px; padding: 20px 22px 27px; }
+  .cassette-window { height: 57px; }
+  .cassette-reel { width: 35px; height: 35px; }
+  .cassette-label > strong { font-size: 17px; }
   .vinyl { width: 255px; }
   .record-photo { left: 1%; bottom: 1%; width: 78px; }
   .record-note { right: 5%; top: 7%; }
@@ -489,6 +522,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .lightbox-next { right: -12px; transform: translateX(50%); }
   .lightbox-close { top: -12px; right: -12px; }
   .back-to-top { right: 12px; bottom: 12px; }
+  .gallery-audio-player { left: 10px; bottom: 10px; max-width: calc(100vw - 68px); gap: 8px; padding: 8px 9px; }
+  .gallery-audio-player > span { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

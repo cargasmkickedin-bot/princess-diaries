@@ -10,13 +10,14 @@ import {
   Heart,
   MapPin,
   Menu,
+  Music2,
   Pause,
   Play,
   Sparkles,
   Volume2,
   X,
 } from "lucide-react";
-import { aestheticArtDirection, birthdayLetter, chapters, coverPortrait, photographs, songs, videos } from "./data/content.js";
+import { aestheticArtDirection, birthdayLetter, chapters, coverPortrait, photographs, personalRecording, songs, videos } from "./data/content.js";
 
 const interests = [
   {
@@ -169,7 +170,7 @@ function PhotoArtwork({ index }) {
   );
 }
 
-function GirlSection({ onOpenPhoto }) {
+function GirlSection({ onOpenPhoto, onPlaySong }) {
   return (
     <section className="chapter girl-section" id="the-girl">
       <ArtDirection chapter="girl" />
@@ -190,21 +191,28 @@ function GirlSection({ onOpenPhoto }) {
           number="02"
         />
         <div className="gallery-grid">
-          {photographs.map((photo, index) => (
-            <button
-              className={`gallery-photo gallery-photo-${index + 1} ${index < 4 ? "gallery-photo-polaroid" : ""}`}
-              key={photo.id}
-              onClick={() => onOpenPhoto(photographs.indexOf(photo))}
-              aria-label={`Open photograph: ${photo.caption}`}
-            >
-              <span className="polaroid-image">
-                <img src={photo.image} alt={photo.alt} loading="lazy" decoding="async" />
-                <span className="photo-corner">✳</span>
-              </span>
-              <span className="polaroid-caption">{photo.caption}</span>
-              <span className="polaroid-note">{photo.note}</span>
-            </button>
-          ))}
+          {photographs.map((photo, index) => {
+            const song = songs.find((entry) => entry.photoId === photo.id);
+            return (
+              <button
+                className={`gallery-photo gallery-photo-${index + 1} ${index < 4 ? "gallery-photo-polaroid" : ""} ${song ? "gallery-photo-has-song" : ""}`}
+                key={photo.id}
+                onClick={() => {
+                  if (song) onPlaySong(song);
+                  onOpenPhoto(index);
+                }}
+                aria-label={`${song ? `Play or pause ${song.title} and open photograph` : "Open photograph"}: ${photo.caption}`}
+              >
+                <span className="polaroid-image">
+                  <img src={photo.image} alt={photo.alt} loading="lazy" decoding="async" />
+                  <span className="photo-corner">✳</span>
+                  {song && <span className="photo-music-note" aria-hidden="true"><Music2 size={13} /></span>}
+                </span>
+                <span className="polaroid-caption">{photo.caption}</span>
+                <span className="polaroid-note">{photo.note}</span>
+              </button>
+            );
+          })}
           <img
             className="gallery-paris-scene"
             src={aestheticArtDirection.galleryScene[0].src}
@@ -313,88 +321,11 @@ function UniverseSection() {
   );
 }
 
-function MusicSection() {
-  const audioRef = useRef(null);
+function MusicSection({ activeTrack, playing, progress, duration, volume, error, onPlayRecording, onSeek, onVolumeChange, onChooseRecording }) {
   const fileInputRef = useRef(null);
-  const objectUrlRef = useRef("");
-  const [track, setTrack] = useState(songs[0] ?? null);
-  const [playing, setPlaying] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState(0.75);
-  const [error, setError] = useState("");
-  const associatedPhoto = photographs.find((photo) => photo.id === track?.photoId);
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return undefined;
-    const updateTime = () => setProgress(audio.currentTime || 0);
-    const updateDuration = () => setDuration(audio.duration || 0);
-    const onEnded = () => setPlaying(false);
-    audio.addEventListener("timeupdate", updateTime);
-    audio.addEventListener("loadedmetadata", updateDuration);
-    audio.addEventListener("ended", onEnded);
-    return () => {
-      audio.removeEventListener("timeupdate", updateTime);
-      audio.removeEventListener("loadedmetadata", updateDuration);
-      audio.removeEventListener("ended", onEnded);
-    };
-  }, [track]);
-
-  useEffect(() => {
-    if (audioRef.current) audioRef.current.volume = volume;
-  }, [volume, track]);
-
-  useEffect(() => () => {
-    if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
-  }, []);
-
-  async function togglePlayback() {
-    if (!track || !audioRef.current) {
-      fileInputRef.current?.click();
-      return;
-    }
-    setError("");
-    if (playing) {
-      audioRef.current.pause();
-      setPlaying(false);
-      return;
-    }
-    try {
-      await audioRef.current.play();
-      setPlaying(true);
-    } catch (playError) {
-      setPlaying(false);
-      setError(`This track could not be played: ${playError.message}`);
-    }
-  }
-
-  function handleAudioFile(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    audioRef.current?.pause();
-    if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
-    objectUrlRef.current = URL.createObjectURL(file);
-    setTrack({ title: file.name.replace(/\.[^.]+$/, ""), artist: "A song picked for her", src: objectUrlRef.current });
-    setProgress(0);
-    setDuration(0);
-    setPlaying(false);
-    setError("");
-    if (audioRef.current) audioRef.current.load();
-  }
-
-  function chooseTrack(nextTrack) {
-    audioRef.current?.pause();
-    if (objectUrlRef.current) {
-      URL.revokeObjectURL(objectUrlRef.current);
-      objectUrlRef.current = "";
-    }
-    setTrack(nextTrack);
-    setProgress(0);
-    setDuration(0);
-    setPlaying(false);
-    setError("");
-  }
+  const recordingIsActive = activeTrack?.kind === "recording";
+  const recordingProgress = recordingIsActive ? progress : 0;
+  const recordingDuration = recordingIsActive ? duration : 0;
 
   function formatTime(seconds) {
     if (!Number.isFinite(seconds)) return "0:00";
@@ -408,69 +339,70 @@ function MusicSection() {
         <SectionHeading
           eyebrow="A SIDE / B SIDE"
           title={<>The soundtrack<br /><em>of her world.</em></>}
-          description="A song for the photographs, the daydreams, and everything in between."
+          description="A little piece of her voice, kept here like a note tucked inside the pages."
           number="04"
         />
         <div className="record-layout">
           <div className="record-stage">
-            <div className={`vinyl ${playing ? "vinyl-playing" : ""}`}>
-              <span className="vinyl-grooves" />
-              <span className="vinyl-label"><span>THE</span><strong>R</strong><span>DIARIES</span></span>
-            </div>
-            {associatedPhoto && (
-              <div className="record-photo">
-                <div className="record-photo-image">
-                  {associatedPhoto.image ? <img src={associatedPhoto.image} alt={associatedPhoto.caption} /> : <PhotoArtwork index={photographs.indexOf(associatedPhoto)} />}
+            <div className={`cassette ${recordingIsActive && playing ? "cassette-playing" : ""}`} aria-hidden="true">
+              <span className="cassette-screw cassette-screw-one" />
+              <span className="cassette-screw cassette-screw-two" />
+              <div className="cassette-label">
+                <span>THE PRINCESS DIARIES · SIDE A</span>
+                <strong>{recordingIsActive ? activeTrack.title : personalRecording.title}</strong>
+                <div className="cassette-window">
+                  <span className="cassette-reel cassette-reel-one"><i /></span>
+                  <span className="cassette-tape" />
+                  <span className="cassette-reel cassette-reel-two"><i /></span>
                 </div>
-                <span>{associatedPhoto.caption}</span>
+                <span>RECORDED WITH LOVE · R</span>
               </div>
-            )}
+              <div className="cassette-details"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
+              <span className="cassette-screw cassette-screw-three" />
+              <span className="cassette-screw cassette-screw-four" />
+            </div>
             <span className="record-spark record-spark-one">✳</span>
             <span className="record-spark record-spark-two">✦</span>
-            <span className="record-note">press play,<br />stay awhile</span>
+            <span className="record-note">a voice note<br />to keep close</span>
           </div>
           <div className="player-panel">
-            <p className="eyebrow"><Headphones size={14} /> THE LISTENING ROOM</p>
-            <h3>{track?.title ?? "A song for this page."}</h3>
-            <p className="track-artist">{track?.artist ?? "Your soundtrack starts with a song you love."}{track?.collection && <span> · {track.collection}</span>}</p>
-            <div className="track-wave" aria-hidden="true">{Array.from({ length: 38 }, (_, index) => <i key={index} style={{ "--bar": `${12 + ((index * 17 + 11) % 28)}px` }} />)}</div>
+            <p className="eyebrow"><Headphones size={14} /> A VOICE, KEPT CLOSE</p>
+            <h3>{recordingIsActive ? activeTrack.title : personalRecording.title}</h3>
+            <p className="track-artist">Her own voice, saved for a quiet moment. Press play whenever you want to hear her again.</p>
+            <div className={`track-wave ${recordingIsActive && playing ? "track-wave-playing" : ""}`} aria-hidden="true">{Array.from({ length: 38 }, (_, index) => <i key={index} style={{ "--bar": `${8 + ((index * 17 + 11) % 28)}px` }} />)}</div>
             <div className="progress-row">
-              <span>{formatTime(progress)}</span>
-              <input aria-label="Track progress" type="range" min="0" max={duration || 0} step="0.1" value={Math.min(progress, duration || 0)} onChange={(event) => {
-                if (audioRef.current) audioRef.current.currentTime = Number(event.target.value);
-              }} />
-              <span>{formatTime(duration)}</span>
+              <span>{formatTime(recordingProgress)}</span>
+              <input aria-label="Voice recording progress" type="range" min="0" max={recordingDuration || 0} step="0.1" value={Math.min(recordingProgress, recordingDuration || 0)} disabled={!recordingIsActive || !recordingDuration} onChange={(event) => onSeek(Number(event.target.value))} />
+              <span>{formatTime(recordingDuration)}</span>
             </div>
             <div className="player-controls">
-              <button className="play-button" onClick={togglePlayback} aria-label={playing ? "Pause music" : "Play music"}>
-                {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
+              <button className="play-button" onClick={onPlayRecording} aria-label={recordingIsActive && playing ? "Pause her voice recording" : "Play her voice recording"}>
+                {recordingIsActive && playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
               </button>
-              <span className="play-label">{playing ? "NOW PLAYING" : track ? "PLAY THIS TRACK" : "ADD A SONG TO BEGIN"}</span>
+              <span className="play-label">{recordingIsActive && playing ? "HER VOICE, PLAYING" : recordingIsActive ? "RESUME HER NOTE" : "PLAY HER NOTE"}</span>
               <label className="volume-control" aria-label="Volume">
                 <Volume2 size={16} />
-                <input type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => setVolume(Number(event.target.value))} aria-label="Volume" />
+                <input type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => onVolumeChange(Number(event.target.value))} aria-label="Volume" />
               </label>
             </div>
             {error && <p className="player-error" role="alert">{error}</p>}
             <button className="add-track-button" onClick={() => fileInputRef.current?.click()}>
-              {track ? "CHOOSE ANOTHER SONG" : "CHOOSE AN MP3"} <span>＋</span>
+              CHOOSE ANOTHER RECORDING <span>＋</span>
             </button>
-            <input ref={fileInputRef} className="visually-hidden" type="file" accept="audio/mpeg,audio/mp3,.mp3" onChange={handleAudioFile} />
-            {track?.src && <audio ref={audioRef} src={track.src} preload="metadata" />}
-            {songs.length > 0 && (
-              <div className="track-list">
-                <p>IN THE ROTATION</p>
-                {songs.map((song) => (
-                  <button className={`track-list-item ${track?.id === song.id ? "track-list-item-active" : ""}`} key={song.id} onClick={() => chooseTrack(song)}>
-                    <span>{song.title}</span>
-                    <span>{photographs.find((photo) => photo.id === song.photoId)?.caption ?? song.collection ?? song.artist}</span>
-                  </button>
-                ))}
-              </div>
-            )}
+            <input
+              ref={fileInputRef}
+              className="visually-hidden"
+              type="file"
+              accept="audio/*,.mp3,.m4a,.mp4,.wav"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                if (file) onChooseRecording(file);
+                event.target.value = "";
+              }}
+            />
           </div>
         </div>
-        <p className="music-footnote">NO AUTOPLAY, JUST PRESS PLAY WHEN YOU'RE READY <span>♡</span></p>
+        <p className="music-footnote">A LITTLE NOTE IN HER OWN VOICE · NO AUTOPLAY <span>♡</span></p>
       </div>
     </section>
   );
@@ -566,20 +498,162 @@ function CoverSection() {
 export default function App() {
   const active = useActiveChapter();
   const [photoIndex, setPhotoIndex] = useState(null);
+  const audioRef = useRef(null);
+  const activeTrackRef = useRef(null);
+  const activeObjectUrlRef = useRef("");
+  const playRequestRef = useRef(0);
+  const [activeTrack, setActiveTrack] = useState(null);
+  const [playing, setPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(0.75);
+  const [audioError, setAudioError] = useState("");
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return undefined;
+    const updateTime = () => setProgress(audio.currentTime || 0);
+    const updateDuration = () => setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
+    const onEnded = () => {
+      setProgress(audio.duration || 0);
+      setPlaying(false);
+    };
+    const onError = () => {
+      const title = activeTrackRef.current?.title ?? "This audio";
+      setAudioError(`${title} could not be loaded. Check that the audio file is available and try again.`);
+      setPlaying(false);
+    };
+    audio.addEventListener("timeupdate", updateTime);
+    audio.addEventListener("loadedmetadata", updateDuration);
+    audio.addEventListener("ended", onEnded);
+    audio.addEventListener("error", onError);
+    return () => {
+      audio.removeEventListener("timeupdate", updateTime);
+      audio.removeEventListener("loadedmetadata", updateDuration);
+      audio.removeEventListener("ended", onEnded);
+      audio.removeEventListener("error", onError);
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      if (activeObjectUrlRef.current) URL.revokeObjectURL(activeObjectUrlRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = volume;
+  }, [volume]);
+
+  async function playTrack(nextTrack) {
+    const audio = audioRef.current;
+    if (!audio) return;
+    const currentTrack = activeTrackRef.current;
+    const sameTrack = currentTrack?.id === nextTrack.id && currentTrack.src === nextTrack.src;
+    const requestId = ++playRequestRef.current;
+    setAudioError("");
+
+    if (sameTrack && !audio.paused) {
+      audio.pause();
+      setPlaying(false);
+      return;
+    }
+
+    if (!sameTrack) {
+      audio.pause();
+      const previousObjectUrl = activeObjectUrlRef.current;
+      activeTrackRef.current = nextTrack;
+      setActiveTrack(nextTrack);
+      setProgress(0);
+      setDuration(0);
+      setPlaying(false);
+      audio.src = nextTrack.src;
+      audio.load();
+      activeObjectUrlRef.current = nextTrack.objectUrl ?? "";
+      if (previousObjectUrl) URL.revokeObjectURL(previousObjectUrl);
+    } else if (audio.ended) {
+      audio.currentTime = 0;
+    }
+
+    try {
+      await audio.play();
+      if (playRequestRef.current === requestId) setPlaying(true);
+    } catch (playError) {
+      if (playRequestRef.current !== requestId) return;
+      setPlaying(false);
+      const detail = playError instanceof Error ? playError.message : "Playback is unavailable.";
+      setAudioError(`${nextTrack.title} could not be played: ${detail}`);
+    }
+  }
+
+  function chooseRecording(file) {
+    const objectUrl = URL.createObjectURL(file);
+    playTrack({
+      id: `recording-${Date.now()}`,
+      title: file.name.replace(/\.[^.]+$/, ""),
+      src: objectUrl,
+      objectUrl,
+      kind: "recording",
+    });
+  }
+
+  function seekAudio(time) {
+    const audio = audioRef.current;
+    if (audio && Number.isFinite(audio.duration)) {
+      audio.currentTime = time;
+      setProgress(time);
+    }
+  }
+
+  function changeVolume(nextVolume) {
+    setVolume(nextVolume);
+    if (audioRef.current) audioRef.current.volume = nextVolume;
+  }
+
+  function closePhoto() {
+    setPhotoIndex(null);
+    if (activeTrackRef.current?.kind !== "gallery") return;
+    playRequestRef.current += 1;
+    audioRef.current?.pause();
+    setPlaying(false);
+  }
+
   return (
     <>
       <Navigation active={active} />
       <main>
         <CoverSection />
-        <GirlSection onOpenPhoto={setPhotoIndex} />
+        <GirlSection
+          onOpenPhoto={setPhotoIndex}
+          onPlaySong={(song) => playTrack({ ...song, kind: "gallery" })}
+        />
         <UniverseSection />
-        <MusicSection />
+        <MusicSection
+          activeTrack={activeTrack}
+          playing={playing}
+          progress={progress}
+          duration={duration}
+          volume={volume}
+          error={audioError}
+          onPlayRecording={() => playTrack({ ...personalRecording, id: "personal-voice-recording", kind: "recording" })}
+          onSeek={seekAudio}
+          onVolumeChange={changeVolume}
+          onChooseRecording={chooseRecording}
+        />
         <FinalSection />
       </main>
       <AnimatePresence>
-        {photoIndex !== null && <Lightbox photoIndex={photoIndex} setPhotoIndex={setPhotoIndex} onClose={() => setPhotoIndex(null)} />}
+        {photoIndex !== null && <Lightbox photoIndex={photoIndex} setPhotoIndex={setPhotoIndex} onClose={closePhoto} />}
       </AnimatePresence>
       <a className="back-to-top" href="#cover" aria-label="Back to cover"><ArrowDown size={16} /></a>
+      <audio ref={audioRef} className="visually-hidden" preload="metadata" />
+      {activeTrack?.kind === "gallery" && (
+        <aside className="gallery-audio-player" aria-label={`Gallery song ${activeTrack.title}`}>
+          <Music2 size={16} aria-hidden="true" />
+          <span><small>{audioError ? "TRACK UNAVAILABLE" : playing ? "NOW PLAYING" : "PAUSED"}</small>{activeTrack.title}</span>
+          <button onClick={() => playTrack(activeTrack)} aria-label={audioError ? `Try ${activeTrack.title} again` : playing ? `Pause ${activeTrack.title}` : `Resume ${activeTrack.title}`}>
+            {playing ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
+          </button>
+        </aside>
+      )}
     </>
   );
 }

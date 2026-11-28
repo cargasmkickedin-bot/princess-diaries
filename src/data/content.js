@@ -64,7 +64,7 @@ export const aestheticArtDirection = {
 export const photographs = [
   {
     id: "close-up-selfie",
-    image: "/photos/Ritika/1.jpeg",
+    image: "/photos/Ritika/1.jpeg",  /*just the way you are */
     alt: "A close-up selfie of Ritika smiling softly at the camera.",
     caption: "Some faces just make a day better",
     note: "A FAVOURITE FACE",
@@ -78,7 +78,7 @@ export const photographs = [
   },
   {
     id: "pink-selfie",
-    image: "/photos/Ritika/new2.PNG",
+    image: "/photos/Ritika/new2.PNG",  /*zaalima*/
     alt: "Ritika smiling in a pink outfit in a close-up selfie.",
     caption: "Pink looks good, but her smile does it better",
     note: "THE PINK EDITION",
@@ -92,14 +92,14 @@ export const photographs = [
   },
   {
     id: "helmet-adventure",
-    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-31(14).jpg",
+    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-31(14).jpg",  /*tum hi ho bandhu*/
     alt: "Ritika and you wearing helmets during an outing.",
     caption: "Every little adventure is better together",
     note: "OUR LITTLE DETOURS",
   },
   {
     id: "car-ride",
-    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-31(15).jpg",
+    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-31(15).jpg", /*tum mile*/
     alt: "Ritika sitting beside you during a car ride.",
     caption: "The kind of company that makes every ride better",
     note: "THE ROAD TO REMEMBER",
@@ -120,14 +120,14 @@ export const photographs = [
   },
   {
     id: "traditional-portrait",
-    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-31(18).jpg",
+    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-31(18).jpg", /*teri ore*/
     alt: "Ritika posing in an embroidered traditional outfit.",
     caption: "Tradition, elegance and a little bit of magic",
     note: "TIMELESSLY HER",
   },
   {
     id: "traditional-evening",
-    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-31(20).jpg",
+    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-31(20).jpg", /*mann mohi gayu*/
     alt: "Ritika and a friend posing together in traditional outfits.",
     caption: "Two lovely souls, one lovely frame",
     note: "THE COMPANY SHE KEEPS",
@@ -211,7 +211,7 @@ export const photographs = [
   },
   {
     id: "greenery-portrait",
-    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-32(15).jpg",
+    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-32(15).jpg", /*what make you beautiful*/
     alt: "Ritika posing in a dark outfit among lush green plants.",
     caption: "A whole aesthetic without even trying",
     note: "EFFORTLESSLY HER",
@@ -246,14 +246,14 @@ export const photographs = [
   },
   {
     id: "burgundy-full-length",
-    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-32(7).jpg",
+    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-32(7).jpg", /*galway girl*/
     alt: "Ritika posing in a burgundy dress in front of a mirror.",
     caption: "She really does make an entrance",
     note: "DRESSED TO BE REMEMBERED",
   },
   {
     id: "green-outfit",
-    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-32.jpg",
+    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-32.jpg", /*zulfein*/
     alt: "Ritika in a green traditional outfit, smiling at the camera.",
     caption: "A little green, a little grace, entirely her. If I could keep one picture a little closer...",
     note: "A FAVOURITE OF MINE",
@@ -279,8 +279,22 @@ export const videos = [
   },
 ];
 
-// Add local MP3s and associate each with a photoId above or a collection name.
-export const songs = [];
+export const songs = [
+  { id: "just-the-way-you-are", photoId: "close-up-selfie", title: "Just the Way You Are", src: "/music/just the way you are.m4a" },
+  { id: "zaalima", photoId: "pink-selfie", title: "Zaalima", src: "/music/zaalima.m4a" },
+  { id: "tum-hi-ho-bandhu", photoId: "helmet-adventure", title: "Tum Hi Ho Bandhu", src: "/music/tum hi ho bandhu.m4a" },
+  { id: "tum-mile", photoId: "car-ride", title: "Tum Mile", src: "/music/tum mile.m4a" },
+  { id: "teri-ore", photoId: "traditional-portrait", title: "Teri Ore", src: "/music/teri ore.m4a" },
+  { id: "mann-mohi-gayu", photoId: "traditional-evening", title: "Mann Mohi Gayu", src: "/music/mann mohi gayu.mp3" },
+  { id: "what-make-you-beautiful", photoId: "greenery-portrait", title: "What Make You Beautiful", src: "/music/what make you beautiful.m4a" },
+  { id: "galway-girl", photoId: "burgundy-full-length", title: "Galway Girl", src: "/music/galway girl.m4a" },
+  { id: "zulfein", photoId: "green-outfit", title: "Zulfein", src: "/music/zulfein.m4a" },
+];
+
+export const personalRecording = {
+  title: "A little note, just for you",
+  src: "/music/her voice.mp4",
+};
 
 export const birthdayLetter = `Happiest Birthday to one of the most elegant girls I know.
 
