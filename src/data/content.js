@@ -148,7 +148,7 @@ export const photographs = [
   },
   {
     id: "three-of-us",
-    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-31(29).jpg",
+    image: "/photos/Ritika/PHOTO-2026-11-26-00-18-31(29).jpeg",
     alt: "Ritika standing between you and your friend in a group photograph.",
     caption: "A frame with some of her favourite people",
     note: "THE THREE OF US",
