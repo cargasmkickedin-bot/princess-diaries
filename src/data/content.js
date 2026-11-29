@@ -49,7 +49,10 @@ export const aestheticArtDirection = {
     "tennis 2.png",
     "tulips 3.png",
     "tulips 4.jpg",
-  ].map(referenceAsset),
+  ].map(referenceAsset).concat([
+    { source: "matcha.jpeg", src: "/photos/fav/matcha.jpeg" },
+    { source: "tiramisu.jpeg", src: "/photos/fav/tiramisu.jpeg" },
+  ]),
   galleryScene: ["paris 2.jpg"].map(referenceAsset),
   finalChapter: [
     "italy 2.jpg",

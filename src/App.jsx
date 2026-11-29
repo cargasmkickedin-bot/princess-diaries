@@ -14,6 +14,7 @@ import {
   Pause,
   Play,
   Sparkles,
+  Utensils,
   Volume2,
   VolumeX,
   X,
@@ -65,6 +66,19 @@ const interests = [
     tone: "finance",
     stamp: "EST. FUTURE",
     artImage: "/photos/fav/editorial/references/money-notes.png",
+  },
+  {
+    name: "Her food favourites",
+    kicker: "THE THINGS SHE LOVES",
+    detail: "Matcha, pasta, pizza, ramen & tiramisu.",
+    icon: Utensils,
+    tone: "food",
+    stamp: "BON APPÉTIT",
+    artImages: [
+      "/photos/fav/pasta.jpeg",
+      "/photos/fav/pizza.jpeg",
+      "/photos/fav/ramen.jpeg",
+    ],
   },
 ];
 
@@ -441,7 +455,7 @@ function UniverseSection() {
         <SectionHeading
           eyebrow="ALL THE THINGS SHE LOVES"
           title={<>A universe,<br /><em>entirely her own.</em></>}
-          description="Five little windows into the things that make her world feel like hers."
+          description="Six little windows into the things that make her world feel like hers."
           number="03"
         />
         <div className="universe-grid">
@@ -449,9 +463,13 @@ function UniverseSection() {
             const Icon = interest.icon;
             return (
               <motion.article className={`universe-card universe-${interest.tone}`} key={interest.name} whileHover={{ y: -5 }} transition={{ duration: 0.25 }}>
-                {(interest.art || interest.artImage) && (
+                {(interest.art || interest.artImage || interest.artImages) && (
                   <div className={`universe-artwork universe-artwork-${interest.tone}`} aria-hidden="true">
-                    {interest.artImage ? (
+                    {interest.artImages ? (
+                      interest.artImages.map((src, artIndex) => (
+                        <img className={`universe-artwork-image universe-artwork-image-${artIndex + 1}`} src={src} alt="" key={src} loading="lazy" decoding="async" />
+                      ))
+                    ) : interest.artImage ? (
                       <img className="universe-artwork-image" src={interest.artImage} alt="" loading="lazy" decoding="async" />
                     ) : interest.art.map((imageIndex, artIndex) => {
                       const image = aestheticArtDirection.universe[imageIndex];
@@ -461,7 +479,7 @@ function UniverseSection() {
                 )}
                 <span className="universe-stamp">{interest.stamp}</span>
                 <span className="universe-index">0{index + 1}</span>
-                {!interest.artImage && <div className="universe-icon"><Icon size={28} strokeWidth={1.15} /></div>}
+                {!interest.artImage && !interest.artImages && <div className="universe-icon"><Icon size={28} strokeWidth={1.15} /></div>}
                 <div className="universe-copy">
                   <p className="eyebrow">{interest.kicker}</p>
                   <h3>{interest.name}</h3>
